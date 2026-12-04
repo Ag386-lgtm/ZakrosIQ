@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#5420C9">
 <title>ZAKROS IQ — Your Digital Universe</title>
 <link rel="stylesheet" href="style.css">
-<link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -22,9 +21,9 @@
 <!-- شاشة الترحيب -->
 <section id="welcomeScreen" class="screen hidden">
   <div class="welcome-box">
-    <!-- الصورة الكبيرة بعرض كامل -->
     <div class="hero-banner">
-      <img src="images/file_00000000fb1c82108928383ada127ea3.png" alt="Zakros IQ Banner">
+      <!-- استبدل الرابط بصورة الترحيب الخاصة بك -->
+      <img src="https://via.placeholder.com/800x400/16082F/FFC52E?text=ZAKROS+IQ" alt="Zakros IQ Banner" style="width:100%; border-radius:20px;">
     </div>
     <h1 class="glow-title">👑 مرحباً بك في ZAKROS IQ</h1>
     <p class="welcome-desc">عالمك الرقمي... حيث يلتقي الإبداع بالمتعة والتكنولوجيا!</p>
@@ -32,16 +31,18 @@
   </div>
 </section>
 
-<!-- شاشة التسجيل -->
+<!-- شاشة التسجيل والدخول -->
 <section id="authScreen" class="screen hidden">
   <div class="auth-box">
-    <h2>إنشاء حساب</h2>
-    <input type="text" id="fullName" placeholder="الاسم الثلاثي">
+    <h2 id="authTitle">إنشاء حساب جديد</h2>
+    <input type="text" id="fullName" placeholder="الاسم الثلاثي (للتسجيل فقط)">
     <input type="email" id="googleAcc" placeholder="البريد الإلكتروني">
     <input type="password" id="password" placeholder="كلمة المرور">
-    <button class="btn-primary" onclick="registerUser()">تسجيل الدخول</button>
-    <p class="switch-auth" onclick="toggleAuthMode()">لديك حساب؟ <span id="authModeText">تسجيل الدخول</span></p>
-    <p id="authError" class="error-text"></p>
+    <button class="btn-primary" onclick="handleAuth()" id="authBtn">تسجيل الدخول</button>
+    <p class="switch-auth" onclick="toggleAuthMode()" style="cursor:pointer; margin-top:15px; color:var(--gold);">
+      <span id="authModeText">ليس لديك حساب؟ إنشاء حساب</span>
+    </p>
+    <p id="authError" class="error-text" style="color:#f87171; margin-top:10px;"></p>
   </div>
 </section>
 
@@ -52,7 +53,7 @@
     <h1 class="logo">ZAKROS IQ</h1>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
-      <button class="icon-btn" onclick="goTo('cart')">🛒</button>
+      <button class="icon-btn" onclick="logout()">🚪</button>
     </div>
   </header>
 
@@ -63,79 +64,19 @@
     </div>
     <nav class="sidebar-nav">
       <a onclick="goTo('home')">🏠 الرئيسية</a>
-      <a onclick="goTo('store')">🛒 المتجر الإلكتروني</a>
-      <a onclick="goTo('services')">💼 الخدمات</a>
-      <a onclick="goTo('profile')">👤 ملفي</a>
-      <a onclick="goTo('messages')">📩 رسائلي</a>
-      <a onclick="goTo('achievements')">🏆 إنجازاتي</a>
-      <a onclick="goTo('favorites')">❤️ المفضلة</a>
-      <a onclick="goTo('settings')">⚙️ الإعدادات</a>
-      <a onclick="logout()" class="danger">🚪 خروج</a>
+      <a onclick="goTo('messages')">📩 رسائلي والدعم</a>
+      <a onclick="goTo('profile')">👤 ملفي الشخصي</a>
+      <a onclick="logout()" class="danger" style="margin-top:20px;">🚪 تسجيل الخروج</a>
     </nav>
   </aside>
 
   <main id="mainContent">
-
     <!-- الرئيسية -->
     <div id="page-home" class="page active">
-      <div class="hero-banner-full">
-        <img src="images/file_00000000fb1c82108928383ada127ea3.png" alt="Zakros">
-        <div class="hero-text">
-          <h1 class="glow-title">ZAKROS IQ</h1>
-          <p>عالمك الرقمي المتكامل</p>
-          <button class="btn-gold" onclick="goTo('store')">🛒 تسوّق الآن</button>
-        </div>
+      <div class="glass-card" style="text-align:center; padding:40px 20px;">
+        <h1 class="glow-title">مرحباً بك في التطبيق</h1>
+        <p style="color:var(--text-muted); margin-top:10px;">تم تسجيل دخولك بنجاح، حسابك الآن ثابت ومحفوظ في قاعدة البيانات.</p>
       </div>
-
-      <div class="categories-row">
-        <h2 class="section-title">📂 الأقسام</h2>
-        <div class="categories-grid" id="homeCategories"></div>
-      </div>
-
-      <h2 class="section-title">🌟 ماذا ستجد داخل عالمنا؟</h2>
-      <div class="cards-grid">
-        <div class="glass-card" onclick="goTo('services')">
-          <div class="card-icon">💼</div>
-          <h2>الخدمات الرقمية</h2>
-          <p>تصميم المواقع والتطبيقات والذكاء الاصطناعي</p>
-        </div>
-        <div class="glass-card" onclick="goTo('store')">
-          <div class="card-icon">🛒</div>
-          <h2>المتجر الإلكتروني</h2>
-          <p>الملابس، الأجهزة، الإكسسوارات والمزيد</p>
-        </div>
-        <div class="glass-card" onclick="goTo('services')">
-          <div class="card-icon">🎮</div>
-          <h2>الترفيه والألعاب</h2>
-          <p>ألعاب، مسابقات، تحديات يومية</p>
-        </div>
-        <div class="glass-card" onclick="goTo('services')">
-          <div class="card-icon">🎓</div>
-          <h2>التعليم والندوات</h2>
-          <p>دورات، ملازم، ورش عمل</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- الخدمات (كما في طلبك) -->
-    <div id="page-services" class="page">
-      <button class="back-btn" onclick="goTo('home')">← رجوع</button>
-      <h1 class="page-title">💼 خدمات Zakros IQ</h1>
-      <div class="services-grid" id="servicesGrid"></div>
-    </div>
-
-    <!-- صفحة تفاصيل الخدمة (تولّد ديناميكياً) -->
-    <div id="page-service-detail" class="page">
-      <button class="back-btn" onclick="goTo('services')">← رجوع</button>
-      <div id="serviceDetailContent"></div>
-    </div>
-
-    <!-- المتجر -->
-    <div id="page-store" class="page">
-      <button class="back-btn" onclick="goTo('home')">← رجوع</button>
-      <h1 class="page-title">🛒 المتجر الإلكتروني</h1>
-      <div id="storeCategories" class="categories-grid"></div>
-      <div id="productsGrid" class="products-grid"></div>
     </div>
 
     <!-- الملف الشخصي -->
@@ -143,63 +84,29 @@
       <button class="back-btn" onclick="goTo('home')">← رجوع</button>
       <h1 class="page-title">👤 ملفي الشخصي</h1>
       <div class="glass-card profile-box">
-        <div class="avatar" id="avatarDisplay">👤</div>
-        <input type="file" id="avatarInput" style="display:none" onchange="changeAvatar(event)">
-        <button class="btn-secondary" onclick="document.getElementById('avatarInput').click()">تغيير الصورة</button>
-        <div class="info-row"><span>الاسم:</span><strong id="pName"></strong></div>
-        <div class="info-row"><span>البريد:</span><strong id="pEmail"></strong></div>
+        <div class="info-row"><span>الاسم:</span><strong id="pName">جاري التحميل...</strong></div>
+        <div class="info-row"><span>البريد:</span><strong id="pEmail">جاري التحميل...</strong></div>
       </div>
     </div>
 
-    <!-- الرسائل (المحادثة مع المدير) -->
+    <!-- الرسائل -->
     <div id="page-messages" class="page">
       <button class="back-btn" onclick="goTo('home')">← رجوع</button>
       <h1 class="page-title">📩 الرسائل والدعم</h1>
-      <div class="glass-card">
-        <div id="chatMessages" class="chat-messages"></div>
+      <div class="glass-card" style="padding:20px;">
+        <div id="chatMessages" class="chat-messages">
+          <div class="msg admin">مرحباً بك! كيف يمكننا مساعدتك اليوم؟</div>
+        </div>
         <div class="chat-input-row">
-          <input type="file" id="chatFile" style="display:none" onchange="uploadChatFile(event)">
-          <button class="icon-btn" onclick="document.getElementById('chatFile').click()">📎</button>
-          <input type="text" id="chatInput" placeholder="اكتب رسالتك...">
+          <input type="text" id="chatInput" placeholder="اكتب رسالتك للمدير...">
           <button class="btn-primary small" onclick="sendMessage()">إرسال</button>
         </div>
       </div>
     </div>
-
-    <!-- صفحة السلة -->
-    <div id="page-cart" class="page">
-      <button class="back-btn" onclick="goTo('home')">← رجوع</button>
-      <h1 class="page-title">🛒 سلة المشتريات</h1>
-      <div id="cartItems" class="cart-items"></div>
-      <div class="cart-total"><strong>المجموع:</strong> <span id="cartTotal">0</span> د.ع</div>
-      <button class="btn-primary big" onclick="checkout()">إتمام الطلب</button>
-    </div>
-
-    <!-- صفحة المنتج (تفاصيل) -->
-    <div id="page-product-detail" class="page">
-      <button class="back-btn" onclick="goTo('store')">← رجوع</button>
-      <div id="productDetailContent"></div>
-    </div>
-
-    <!-- إعدادات -->
-    <div id="page-settings" class="page">
-      <button class="back-btn" onclick="goTo('home')">← رجوع</button>
-      <h1 class="page-title">⚙️ الإعدادات</h1>
-      <div class="glass-card">
-        <div class="setting-row">
-          <span>الوضع الليلي/النهاري</span>
-          <button class="toggle-btn" onclick="toggleTheme()">تبديل</button>
-        </div>
-        <div class="setting-row">
-          <span>تسجيل الخروج</span>
-          <button class="btn-secondary" onclick="logout()">خروج</button>
-        </div>
-      </div>
-    </div>
-
   </main>
 </div>
 
-<script src="script.js" type="module"></script>
+<!-- استدعاء مكتبات فايربيس الأساسية -->
+<script type="module" src="script.js"></script>
 </body>
-  </html>
+</html>
