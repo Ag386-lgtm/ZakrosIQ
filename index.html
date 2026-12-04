@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#5420C9">
 <title>ZAKROS IQ — Your Digital Universe</title>
+<!-- ربط ملف التصميم -->
 <link rel="stylesheet" href="style.css">
+<!-- ربط ملف التطبيق PWA -->
+<link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -21,10 +24,18 @@
 <!-- 2. شاشة الترحيب -->
 <section id="welcomeScreen" class="screen hidden">
   <div class="welcome-box">
-    <!-- الصورة بعرض كامل -->
+    <!-- الصورة الرئيسية بعرض كامل -->
     <img src="file_00000000fb1c82108928383ada127ea3.png" alt="Zakros IQ" class="hero-banner-img" onerror="this.src='https://via.placeholder.com/800x400/16082F/FFC52E?text=ZAKROS+IQ'">
     <h1 class="glow-title">👑 مرحباً بك في ZAKROS IQ</h1>
-    <p class="welcome-desc">عالمك الرقمي... حيث يلتقي الإبداع بالمتعة والتكنولوجيا!<br>تعلّم، العب، ابتكر، واكتشف عالماً من الإمكانيات.</p>
+    <p class="welcome-desc">
+      عالمك الرقمي... حيث يلتقي الإبداع بالمتعة والتكنولوجيا!<br><br>
+      أهلاً بك في Zakros IQ، منصتك الرقمية التي تجمع لك عوالم متعددة في مكان واحد. اكتشف الخدمات، استمتع بالألعاب، تعلم مهارات جديدة، شارك إبداعاتك، وتسوق المنتجات الرقمية بكل سهولة.
+    </p>
+    <div class="features-box">
+      <p>🌟 <b>ماذا ستجد داخل عالمنا؟</b></p>
+      <p>🎨 الخدمات الرقمية | 🎮 الترفيه والألعاب | 🎓 التعليم والندوات | 👥 مجتمع المبدعين | 🛍️ المتجر الرقمي | 🤝 التجارة والشراكات</p>
+    </div>
+    <p class="motivation">✨ عالم واحد... إمكانيات بلا حدود!</p>
     <button class="btn-primary big" onclick="openAuth()">ابدأ رحلتك الآن 🚀</button>
   </div>
 </section>
@@ -34,10 +45,9 @@
   <div class="auth-box">
     <h2 id="authTitle" style="color:#FFC52E; margin-bottom:20px;">تسجيل الدخول</h2>
     <input type="text" id="fullName" placeholder="الاسم الثلاثي (للتسجيل فقط)" style="display:none;">
-    <input type="email" id="googleAcc" placeholder="البريد الإلكتروني (حساب Google)">
+    <input type="email" id="googleAcc" placeholder="البريد الإلكتروني">
     <input type="password" id="password" placeholder="كلمة المرور">
     <button class="btn-primary" onclick="handleAuth()" id="authBtn">دخول</button>
-    
     <p class="switch-auth" onclick="toggleAuthMode()" style="cursor:pointer; margin-top:20px; color:#A78BFA; font-size:14px;">
       <span id="authModeText">ليس لديك حساب؟ إنشاء حساب جديد</span>
     </p>
@@ -56,14 +66,13 @@
     </div>
   </header>
 
-  <!-- القائمة الجانبية -->
   <aside id="sidebar" class="sidebar">
     <div class="sidebar-header">
       <h3 style="color:#FFC52E;">👑 ZAKROS IQ</h3>
       <button class="icon-btn small" onclick="toggleSidebar()">✕</button>
     </div>
     <nav class="sidebar-nav">
-      <a onclick="goTo('home')">🏠 الصفحة الرئيسية</a>
+      <a onclick="goTo('home')">🏠 الرئيسية</a>
       <a onclick="goTo('profile')">👤 ملفي الشخصي</a>
       <a onclick="goTo('achievements')">🏆 إنجازاتي ونقاطي</a>
       <a onclick="goTo('favorites')">❤️ المفضلة</a>
@@ -75,11 +84,10 @@
       <a onclick="goTo('animation')">🎬 الأنيميشن والإعلانات</a>
       <a onclick="goTo('webdesign')">🌐 تصميم المواقع والتطبيقات</a>
       <a onclick="goTo('bots')">🤖 بوتات تيليجرام</a>
-      <a onclick="goTo('courses')">🎓 الندوات والدورات</a>
+      <a href="https://t.me/zakros26" target="_blank">🎓 الندوات والدورات</a>
       <a onclick="goTo('commerce')">🛒 التجارة والخدمات</a>
       <a onclick="goTo('orders')">📦 طلباتي ومشترياتي</a>
-      <a onclick="goTo('partner')">🤝 كن شريكاً معنا</a>
-      <a onclick="goTo('support')">📞 الدعم الفني</a>
+      <a onclick="goTo('support')">📞 الدعم الفني / كن شريكاً</a>
       <a onclick="goTo('settings')">⚙️ الإعدادات</a>
       <a onclick="goTo('privacy')">🔒 الخصوصية والأمان</a>
       <a onclick="logout()" class="danger" style="color:#f87171; margin-top:20px;">🚪 تسجيل الخروج</a>
@@ -88,9 +96,8 @@
 
   <main id="mainContent">
     
-    <!-- 1. الصفحة الرئيسية -->
+    <!-- الصفحة الرئيسية -->
     <div id="page-home" class="page active">
-      <!-- صورة الغلاف بعرض كامل -->
       <div class="hero-banner-full">
         <img src="file_00000000fb1c82108928383ada127ea3.png" alt="Zakros Banner" onerror="this.src='https://via.placeholder.com/1200x400/16082F/FFC52E?text=ZAKROS+IQ'">
         <div class="hero-text">
@@ -99,186 +106,81 @@
         </div>
       </div>
 
-      <!-- النص الترحيبي -->
-      <div class="glass-card" style="margin-bottom:20px; padding:25px;">
-        <h2 style="color:#FFC52E; margin-bottom:10px;">🌟 ماذا ستجد داخل عالمنا؟</h2>
-        <p style="color:#A78BFA; line-height:1.8; font-size:15px;">
-          أهلاً بك في Zakros IQ، منصتك الرقمية التي تجمع لك عوالم متعددة في مكان واحد. اكتشف الخدمات، استمتع بالألعاب، تعلم مهارات جديدة، شارك إبداعاتك، وتسوق المنتجات الرقمية بكل سهولة.
-        </p>
-      </div>
-
-      <!-- الأزرار الرئيسية -->
       <div class="cards-grid">
         <div class="glass-card" onclick="goTo('services')">
           <div class="card-icon">💼</div>
-          <h2>الخدمات الرقمية</h2>
-          <p>اكتشف خدمات تصميم المواقع والتطبيقات، صناعة الفيديوهات والإعلانات، والذكاء الاصطناعي.</p>
-        </div>
-        <div class="glass-card" onclick="goTo('store')">
-          <div class="card-icon">🛒</div>
-          <h2>المتجر الإلكتروني</h2>
-          <p>تصفح المنتجات الرقمية والتصاميم والكتب والقوالب والمنتجات التعليمية.</p>
+          <h2>الخدمات</h2>
+          <p>اكتشف خدماتنا الرقمية والإبداعية، من تصميم المواقع والتطبيقات والألعاب إلى الذكاء الاصطناعي والأنيميشن والتصاميم الاحترافية.</p>
         </div>
         <div class="glass-card" onclick="goTo('games')">
           <div class="card-icon">🎮</div>
           <h2>الترفيه والألعاب</h2>
-          <p>عالم من المتعة والتحديات، يضم ألعاباً إلكترونية، مسابقات، وتحديات يومية.</p>
+          <p>عالم من المتعة والتحديات، يضم ألعاباً إلكترونية، مسابقات، تحديات يومية، ألغازاً، ونظام نقاط وإنجازات للمستخدمين.</p>
         </div>
-        <div class="glass-card" onclick="goTo('partner')">
+        <div class="glass-card" onclick="goTo('commerce')">
           <div class="card-icon">🤝</div>
           <h2>الشراكات والتجارة</h2>
-          <p>مساحة للتعاون والأعمال التجارية، تتيح لأصحاب المشاريع عرض منتجاتهم.</p>
+          <p>مساحة للتعاون والأعمال التجارية، تتيح لأصحاب المشاريع عرض منتجاتهم، والانضمام كشركاء، والتواصل مع العملاء.</p>
         </div>
         <div class="glass-card" onclick="goTo('support')">
           <div class="card-icon">📩</div>
           <h2>تواصل معنا</h2>
-          <p>نحن هنا لمساعدتك! تواصل معنا للاستفسارات، الدعم الفني، أو طلب الخدمات.</p>
+          <p>نحن هنا لمساعدتك! تواصل معنا للاستفسارات، الدعم الفني، طلب الخدمات، الشراكات التجارية، أو تقديم الاقتراحات.</p>
         </div>
       </div>
     </div>
 
-    <!-- 2. صفحة الخدمات (الشاملة) -->
+    <!-- صفحة الخدمات -->
     <div id="page-services" class="page">
       <button class="back-btn" onclick="goTo('home')">← رجوع للرئيسية</button>
       <h1 class="page-title">💼 خدمات Zakros IQ</h1>
-      <p style="text-align:center; color:#A78BFA; margin-bottom:20px;">اكتشف خدماتنا الرقمية والإبداعية الاحترافية</p>
-      
       <div class="services-grid" id="servicesGrid"></div>
-      
-      <!-- زر المتجر في الخدمات -->
-      <div class="glass-card" style="margin-top:25px; text-align:center; border-color:#FFC52E;" onclick="goTo('store')">
-        <div class="card-icon">🛒</div>
-        <h2 style="color:#FFC52E;">المتجر الإلكتروني</h2>
-        <p>تصفح آلاف المنتجات في مكان واحد</p>
-      </div>
-
       <button class="btn-primary big" style="margin-top:30px;" onclick="goTo('support')">💡 هل لديك فكرة مشروع؟ أرسل فكرتك الآن</button>
     </div>
 
-    <!-- صفحة تفاصيل الخدمة (تفتح ديناميكياً) -->
+    <!-- صفحة تفاصيل الخدمة -->
     <div id="page-service-detail" class="page">
       <button class="back-btn" onclick="goTo('services')">← رجوع للخدمات</button>
       <div id="serviceDetailContent"></div>
     </div>
 
-    <!-- 3. المتجر الإلكتروني -->
-    <div id="page-store" class="page">
-      <button class="back-btn" onclick="goTo('home')">← رجوع</button>
-      <h1 class="page-title">🛒 متجر Zakros IQ</h1>
-      <div class="glass-card" style="padding:25px; margin-bottom:20px;">
-        <p style="color:#A78BFA; line-height:1.8;">
-          مرحباً بك في متجر Zakros IQ الإلكتروني! اكتشف عالماً متكاملاً من المنتجات والتسوق في مكان واحد! نوفر لك مجموعة واسعة من الأقسام والمنتجات المتنوعة.
-        </p>
-      </div>
-      <div class="cards-grid" id="storeCategories"></div>
-      <button class="btn-primary big" style="margin-top:30px;">🛒 تسوّق الآن (قريباً)</button>
-    </div>
-
-    <!-- صفحات القائمة الجانبية -->
+    <!-- صفحات أخرى مختصرة -->
     <div id="page-profile" class="page">
       <button class="back-btn" onclick="goTo('home')">← رجوع</button>
       <h1 class="page-title">👤 ملفي الشخصي</h1>
       <div class="glass-card profile-box">
         <div class="info-row"><span>الاسم:</span><strong id="pName">جاري التحميل...</strong></div>
         <div class="info-row"><span>البريد:</span><strong id="pEmail">جاري التحميل...</strong></div>
-        <div class="info-row"><span>كلمة المرور:</span><strong>••••••••</strong></div>
       </div>
     </div>
 
-    <div id="page-achievements" class="page">
-      <button class="back-btn" onclick="goTo('home')">← رجوع</button>
-      <h1 class="page-title">🏆 إنجازاتي ونقاطي</h1>
-      <div class="glass-card" style="padding:30px; text-align:center;">
-        <h2 style="font-size:3rem; color:#FFC52E;">0</h2>
-        <p>نقاطي الحالية</p>
-        <p style="color:#A78BFA; margin-top:15px;">ابدأ باستخدام خدمات التطبيق لجمع النقاط!</p>
-      </div>
-    </div>
-
-    <div id="page-favorites" class="page">
-      <button class="back-btn" onclick="goTo('home')">← رجوع</button>
-      <h1 class="page-title">❤️ المفضلة</h1>
-      <p style="text-align:center; color:#A78BFA;">لا توجد عناصر في المفضلة حالياً.</p>
-    </div>
-
-    <div id="page-about" class="page">
-      <button class="back-btn" onclick="goTo('home')">← رجوع</button>
-      <h1 class="page-title">🌍 عالم Zakros</h1>
-      <div class="glass-card" style="padding:25px; line-height:1.8;">
-        <h3 style="color:#FFC52E; margin-bottom:10px;">🚀 كيف تبدأ رحلتك؟</h3>
-        <ol style="color:#A78BFA; padding-right:20px;">
-          <li>أنشئ حسابك الشخصي.</li>
-          <li>تصفح الأقسام واختر العالم الذي يعجبك.</li>
-          <li>استمتع بالألعاب والتحديات واكتشف المحتوى.</li>
-          <li>اطلب الخدمات أو تسوق المنتجات.</li>
-          <li>شارك إبداعاتك وتابع فعالياتنا.</li>
-        </ol>
-        <p style="color:#FFC52E; text-align:center; margin-top:20px; font-weight:bold;">✨ عالم واحد... إمكانيات بلا حدود!</p>
-      </div>
-    </div>
-
-    <div id="page-games" class="page">
-      <button class="back-btn" onclick="goTo('home')">← رجوع</button>
-      <h1 class="page-title">🎮 الألعاب والتحديات</h1>
-      <div class="glass-card" style="padding:25px;">
-        <p style="color:#A78BFA;">عالم من المتعة والتحديات، يضم ألعاباً إلكترونية، مسابقات، تحديات يومية، ألغازاً، ونظام نقاط وإنجازات للمستخدمين.</p>
-        <p style="text-align:center; margin-top:20px; color:#FFC52E;">(سيتم إضافة الألعاب قريباً)</p>
-      </div>
-    </div>
-
-    <!-- صفحات أخرى مختصرة بناءً على طلبك -->
-    <div id="page-education" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">🎓 التعليم والملازم</h1><p style="text-align:center;">قريباً...</p></div>
-    <div id="page-stories" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">📖 قصص الأطفال</h1><p style="text-align:center;">قريباً...</p></div>
-    <div id="page-ai" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">🤖 استوديو الذكاء الاصطناعي</h1><p style="text-align:center;">قريباً...</p></div>
-    <div id="page-animation" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">🎬 الأنيميشن والإعلانات</h1><p style="text-align:center;">قريباً...</p></div>
-    <div id="page-webdesign" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">🌐 تصميم المواقع والتطبيقات</h1><p style="text-align:center;">قريباً...</p></div>
-    <div id="page-bots" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">🤖 بوتات تيليجرام</h1><p style="text-align:center;">قريباً...</p></div>
-    <div id="page-commerce" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">🛒 التجارة والخدمات</h1><p style="text-align:center;">قريباً...</p></div>
-    <div id="page-orders" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">📦 طلباتي ومشترياتي</h1><p style="text-align:center;">لا توجد طلبات حالياً.</p></div>
-    <div id="page-settings" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">⚙️ الإعدادات</h1><p style="text-align:center;">قريباً...</p></div>
-    <div id="page-privacy" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">🔒 الخصوصية والأمان</h1><p style="text-align:center;">بياناتك محفوظة بأمان في قاعدة البيانات.</p></div>
-
-    <!-- صفحة الدورات -->
-    <div id="page-courses" class="page">
-      <button class="back-btn" onclick="goTo('home')">← رجوع</button>
-      <h1 class="page-title">🎓 الندوات والدورات</h1>
-      <div class="glass-card" style="padding:30px; text-align:center;">
-        <p style="margin-bottom:20px; color:#A78BFA;">انضم لقناتنا على تيليجرام لمتابعة الدورات والندوات الحصرية.</p>
-        <a href="https://t.me/zakros26" target="_blank" class="btn-primary" style="display:inline-block; text-decoration:none;">📢 انضم إلى قناة تيليجرام</a>
-      </div>
-    </div>
-
-    <!-- صفحة التواصل / الدعم / الشراكة (كلها تفتح الشات) -->
     <div id="page-support" class="page">
       <button class="back-btn" onclick="goTo('home')">← رجوع</button>
-      <h1 class="page-title">📞 تواصل معنا / الدعم الفني</h1>
-      <div class="glass-card" style="padding:20px;">
+      <h1 class="page-title">📩 تواصل معنا (المدير)</h1>
+      <div class="glass-card chat-container">
         <div id="chatMessages" class="chat-messages">
           <div class="msg admin">مرحباً بك! كيف يمكننا مساعدتك اليوم؟</div>
         </div>
         <div class="chat-input-row">
-          <input type="text" id="chatInput" placeholder="اكتب رسالتك للمدير...">
+          <input type="file" id="chatFile" style="display:none;" onchange="handleFileUpload(event)">
+          <button class="icon-btn" onclick="document.getElementById('chatFile').click()">📎</button>
+          <input type="text" id="chatInput" placeholder="اكتب رسالتك...">
           <button class="btn-primary small" onclick="sendMessage()">إرسال</button>
         </div>
       </div>
     </div>
-    
-    <div id="page-partner" class="page">
-      <button class="back-btn" onclick="goTo('home')">← رجوع</button>
-      <h1 class="page-title">🤝 كن شريكاً معنا</h1>
-      <div class="glass-card" style="padding:20px;">
-        <p style="margin-bottom:15px; color:#A78BFA;">تواصل مباشرة مع المدير للانضمام كشريك تجاري أو طلب خدمة.</p>
-        <div id="chatMessagesPartner" class="chat-messages"></div>
-        <div class="chat-input-row">
-          <input type="text" id="chatInputPartner" placeholder="اكتب رسالتك للإدارة...">
-          <button class="btn-primary small" onclick="sendMessage('partner')">إرسال</button>
-        </div>
-      </div>
-    </div>
 
+    <div id="page-achievements" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">🏆 إنجازاتي</h1><p style="text-align:center;">قريباً...</p></div>
+    <div id="page-favorites" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">❤️ المفضلة</h1><p style="text-align:center;">قريباً...</p></div>
+    <div id="page-about" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">🌍 عالم Zakros</h1><p style="text-align:center;">منصة متكاملة.</p></div>
+    <div id="page-games" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">🎮 الألعاب</h1><p style="text-align:center;">قريباً...</p></div>
+    <div id="page-commerce" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">🤝 الشراكات</h1><p style="text-align:center;">تواصل معنا.</p></div>
+    <div id="page-settings" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">⚙️ الإعدادات</h1><p style="text-align:center;">قريباً...</p></div>
+    
   </main>
 </div>
 
+<!-- استدعاء ملف الجافاسكريبت -->
 <script type="module" src="script.js"></script>
 </body>
 </html>
