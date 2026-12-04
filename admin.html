@@ -1,0 +1,182 @@
+here<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم المدير - ZAKROS IQ</title>
+<style>
+  body { font-family: 'Cairo', sans-serif; background: #0d0518; color: #fff; margin: 0; padding: 20px; }
+  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #5420C9; padding-bottom: 15px; margin-bottom: 20px; }
+  .header h1 { color: #FFC52E; margin: 0; }
+  .login-box { background: #16082F; padding: 30px; border-radius: 15px; max-width: 400px; margin: 100px auto; text-align: center; }
+  input { width: 100%; padding: 10px; margin: 10px 0; border-radius: 8px; border: 1px solid #5420C9; background: #0d0518; color: #fff; box-sizing: border-box;}
+  button { background: #5420C9; color: #fff; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: bold; }
+  button:hover { background: #8B5CF6; }
+  .users-list { display: flex; gap: 20px; }
+  .user-item { background: #16082F; padding: 15px; border-radius: 10px; cursor: pointer; width: 200px; border: 1px solid #5420C9; }
+  .user-item:hover { background: #2a0845; }
+  .chat-area { flex: 1; background: #16082F; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; height: 70vh; }
+  .chat-box { flex: 1; overflow-y: auto; border-bottom: 1px solid #5420C9; margin-bottom: 10px; padding-bottom: 10px;}
+  .msg { padding: 8px 12px; margin: 5px 0; border-radius: 10px; max-width: 70%; word-wrap: break-word;}
+  .msg.user { background: #5420C9; margin-left: auto; }
+  .msg.admin { background: #333; margin-right: auto; }
+  .input-area { display: flex; gap: 10px; }
+  .hidden { display: none; }
+  a { color: #FFC52E; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<div id="loginSection" class="login-box">
+  <h2>دخول المدير</h2>
+  <input type="email" id="adminEmail" placeholder="بريد المدير">
+  <input type="password" id="adminPass" placeholder="كلمة المرور">
+  <button onclick="loginAdmin()">دخول</button>
+  <p id="loginError" style="color:red; margin-top:10px;"></p>
+</div>
+
+<div id="dashboard" class="hidden">
+  <div class="header">
+    <h1>👑 لوحة تحكم ZAKROS IQ</h1>
+    <button onclick="logoutAdmin()" style="width:auto; background:#f87171;">خروج</button>
+  </div>
+  
+  <div class="users-list">
+    <div style="width: 250px; overflow-y: auto; max-height: 70vh;" id="usersList">
+      <!-- سيتم عرض المستخدمين هنا -->
+    </div>
+
+    <div class="chat-area" id="chatArea">
+      <h3 id="chatTitle" style="color:#FFC52E; margin-top:0;">اختر مستخدماً لعرض الرسائل</h3>
+      <div class="chat-box" id="chatBox"></div>
+      <div class="input-area hidden" id="replyArea">
+        <input type="text" id="adminReplyInput" placeholder="اكتب الرد هنا..." style="margin:0; flex:1;">
+        <button onclick="sendAdminReply()" style="width:auto;">إرسال</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+  import { getFirestore, collection, query, onSnapshot, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+  // إعدادات Firebase الخاصة بك
+  const firebaseConfig = {
+    apiKey: "AIzaSyDwfR7c0zkf9p-TipJp_WsXitlMYp13oPI",
+    authDomain: "zakros-iq.firebaseapp.com",
+    projectId: "zakros-iq",
+    storageBucket: "zakros-iq.firebasestorage.app",
+    messagingSenderId: "542801549434",
+    appId: "1:542801549434:web:8a4bdf26bc7341928643c3"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let selectedUid = null;
+  let unsubscribeChat = null;
+  let allMessages = [];
+
+  window.loginAdmin = async () => {
+    const email = document.getElementById('adminEmail').value;
+    const pass = document.getElementById('adminPass').value;
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+    } catch(e) {
+      document.getElementById('loginError').textContent = "خطأ في الدخول: تأكد من البريد وكلمة المرور";
+    }
+  };
+
+  window.logoutAdmin = () => { signOut(auth); };
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      document.getElementById('loginSection').classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+      loadAllMessages();
+    } else {
+      document.getElementById('loginSection').classList.remove('hidden');
+      document.getElementById('dashboard').classList.add('hidden');
+    }
+  });
+
+  function loadAllMessages() {
+    const q = query(collection(db, "messages"));
+    onSnapshot(q, (snapshot) => {
+      allMessages = [];
+      const users = {};
+      
+      snapshot.forEach(doc => {
+        const data = doc.data();
+        allMessages.push(data);
+        if(data.uid) users[data.uid] = data.email || data.uid;
+      });
+
+      // عرض قائمة المستخدمين
+      const usersList = document.getElementById('usersList');
+      usersList.innerHTML = '';
+      for (const uid in users) {
+        const div = document.createElement('div');
+        div.className = 'user-item';
+        div.innerHTML = `<strong>${users[uid]}</strong><br><small>UID: ${uid.substring(0,6)}...</small>`;
+        div.onclick = () => selectUser(uid, users[uid]);
+        usersList.appendChild(div);
+      }
+    });
+  }
+
+  function selectUser(uid, email) {
+    selectedUid = uid;
+    document.getElementById('chatTitle').textContent = `محادثة مع: ${email}`;
+    document.getElementById('replyArea').classList.remove('hidden');
+    
+    if (unsubscribeChat) unsubscribeChat();
+
+    // تصفية الرسائل الخاصة بهذا المستخدم فقط
+    const userMessages = allMessages.filter(m => m.uid === uid).sort((a,b) => new Date(a.createdAt) - new Date(b.createdAt));
+    const chatBox = document.getElementById('chatBox');
+    chatBox.innerHTML = '';
+    
+    userMessages.forEach(msg => {
+      const div = document.createElement('div');
+      div.className = `msg ${msg.from === 'user' ? 'user' : 'admin'}`;
+      div.textContent = msg.text;
+      chatBox.appendChild(div);
+    });
+    
+    // إضافة مستمع لتحديث الشات فوراً إذا وصلت رسالة جديدة
+    const q = query(collection(db, "messages"));
+    unsubscribeChat = onSnapshot(q, (snap) => {
+      const updatedMsgs = [];
+      snap.forEach(d => { if(d.data().uid === uid) updatedMsgs.push(d.data()); });
+      updatedMsgs.sort((a,b) => new Date(a.createdAt) - new Date(b.createdAt));
+      
+      chatBox.innerHTML = '';
+      updatedMsgs.forEach(msg => {
+        const div = document.createElement('div');
+        div.className = `msg ${msg.from === 'user' ? 'user' : 'admin'}`;
+        div.textContent = msg.text;
+        chatBox.appendChild(div);
+      });
+      chatBox.scrollTop = chatBox.scrollHeight;
+    });
+  }
+
+  window.sendAdminReply = async () => {
+    const text = document.getElementById('adminReplyInput').value.trim();
+    if(!text || !selectedUid) return;
+
+    await addDoc(collection(db, "messages"), {
+      uid: selectedUid,
+      text: text,
+      from: "admin",
+      createdAt: new Date().toISOString()
+    });
+    document.getElementById('adminReplyInput').value = '';
+  };
+</script>
+</body>
+</html>
