@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZAKROS IQ</title>
+<meta name="theme-color" content="#5420C9">
+<title>ZAKROS IQ — Your Digital Universe</title>
 <link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<!-- شاشة التحميل -->
+<!-- 1. شاشة التحميل -->
 <div id="loader">
   <div class="loader-ring"></div>
   <h1 class="loader-title">ZAKROS IQ</h1>
@@ -17,7 +18,7 @@
   <div id="progressText">0%</div>
 </div>
 
-<!-- شاشة الترحيب -->
+<!-- 2. شاشة الترحيب -->
 <section id="welcomeScreen" class="screen hidden">
   <div class="welcome-box">
     <h1 class="glow-title">👑 مرحباً بك في ZAKROS IQ</h1>
@@ -26,65 +27,71 @@
   </div>
 </section>
 
-<!-- شاشة التسجيل -->
+<!-- 3. شاشة تسجيل الدخول وإنشاء الحساب -->
 <section id="authScreen" class="screen hidden">
   <div class="auth-box">
-    <h2 id="authTitle">تسجيل الدخول</h2>
-    <input type="text" id="fullName" placeholder="الاسم الثلاثي" style="display:none;">
+    <h2 id="authTitle" style="color:#FFC52E; margin-bottom:20px;">تسجيل الدخول</h2>
+    <input type="text" id="fullName" placeholder="الاسم الثلاثي (للتسجيل فقط)" style="display:none;">
     <input type="email" id="googleAcc" placeholder="البريد الإلكتروني">
     <input type="password" id="password" placeholder="كلمة المرور">
     <button class="btn-primary" onclick="handleAuth()" id="authBtn">دخول</button>
-    <p class="switch-auth" onclick="toggleAuthMode()" style="cursor:pointer; margin-top:15px; color:#FFC52E;">
-      <span id="authModeText">ليس لديك حساب؟ إنشاء حساب</span>
+    
+    <p class="switch-auth" onclick="toggleAuthMode()" style="cursor:pointer; margin-top:20px; color:#A78BFA; font-size:14px;">
+      <span id="authModeText">ليس لديك حساب؟ إنشاء حساب جديد</span>
     </p>
-    <p id="authError" style="color:#f87171; margin-top:10px;"></p>
+    <p id="authError" style="color:#f87171; margin-top:15px; font-size:14px;"></p>
   </div>
 </section>
 
-<!-- التطبيق الرئيسي -->
+<!-- 4. التطبيق الرئيسي (يظهر بعد تسجيل الدخول) -->
 <div id="app" class="hidden">
   <header class="topbar">
     <button class="icon-btn" onclick="toggleSidebar()">☰</button>
     <h1 class="logo">ZAKROS IQ</h1>
-    <button class="icon-btn" onclick="logout()">🚪</button>
+    <button class="icon-btn" onclick="logout()" title="تسجيل الخروج">🚪</button>
   </header>
 
   <aside id="sidebar" class="sidebar">
     <div class="sidebar-header">
-      <h3>القائمة</h3>
+      <h3 style="color:#FFC52E;">القائمة</h3>
       <button class="icon-btn small" onclick="toggleSidebar()">✕</button>
     </div>
     <nav class="sidebar-nav">
       <a onclick="goTo('home')">🏠 الرئيسية</a>
-      <a onclick="goTo('messages')">📩 رسائلي</a>
-      <a onclick="goTo('profile')">👤 ملفي</a>
+      <a onclick="goTo('messages')">📩 رسائلي والدعم</a>
+      <a onclick="goTo('profile')">👤 ملفي الشخصي</a>
     </nav>
   </aside>
 
   <main id="mainContent">
+    <!-- الصفحة الرئيسية -->
     <div id="page-home" class="page active">
-      <div class="glass-card" style="text-align:center; padding:40px;">
+      <div class="glass-card" style="text-align:center; padding:50px 20px;">
         <h1 class="glow-title">مرحباً بك في التطبيق</h1>
-        <p style="color:#A78BFA; margin-top:10px;">تم تسجيل دخولك بنجاح</p>
+        <p style="color:#A78BFA; margin-top:15px; font-size:16px;">تم تسجيل دخولك بنجاح، حسابك الآن ثابت ومحفوظ في قاعدة البيانات.</p>
       </div>
     </div>
 
+    <!-- صفحة الملف الشخصي -->
     <div id="page-profile" class="page">
       <button class="back-btn" onclick="goTo('home')">← رجوع</button>
-      <h1 class="page-title">👤 ملفي الشخصي</h1>
+      <h1 class="page-title" style="color:#FFC52E; margin-bottom:20px;">👤 ملفي الشخصي</h1>
       <div class="glass-card" style="padding:20px;">
-        <div class="info-row"><span>الاسم:</span><strong id="pName">...</strong></div>
-        <div class="info-row"><span>البريد:</span><strong id="pEmail">...</strong></div>
+        <div class="info-row"><span>الاسم:</span><strong id="pName">جاري التحميل...</strong></div>
+        <div class="info-row"><span>البريد:</span><strong id="pEmail">جاري التحميل...</strong></div>
       </div>
     </div>
 
+    <!-- صفحة الرسائل -->
     <div id="page-messages" class="page">
       <button class="back-btn" onclick="goTo('home')">← رجوع</button>
-      <h1 class="page-title">📩 الرسائل</h1>
+      <h1 class="page-title" style="color:#FFC52E; margin-bottom:20px;">📩 الرسائل والدعم</h1>
       <div class="glass-card" style="padding:20px;">
-        <div id="chatMessages" class="chat-messages"></div>
+        <div id="chatMessages" class="chat-messages">
+          <div class="msg admin">مرحباً بك! كيف يمكننا مساعدتك اليوم؟</div>
+        </div>
         <div class="chat-input-row">
-          <input type="text" id="chatInput" placeholder="اكتب رسالتك...">
+          <input type="text" id="chatInput" placeholder="اكتب رسالتك للمدير هنا...">
           <button class="btn-primary small" onclick="sendMessage()">إرسال</button>
         </div>
       </div>
@@ -92,7 +99,7 @@
   </main>
 </div>
 
-<!-- استدعاء السكريبت من خلال CDN لضمان العمل -->
+<!-- استدعاء ملف السكريبت كـ Module ليعمل مع Firebase -->
 <script type="module" src="script.js"></script>
 </body>
 </html>
