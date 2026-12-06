@@ -1,20 +1,20 @@
 {
   "name": "ZAKROS IQ",
   "short_name": "Zakros",
-  "description": "عالمك الرقمي المتكامل",
+  "description": "منصة رقمية إبداعية",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f0420",
-  "theme_color": "#6d28d9",
+  "background_color": "#0d0518",
+  "theme_color": "#5420C9",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "file_0000000099cc8210bd424612f2610595.png",
+      "src": "file_000000007cac81f486ba2bd65b4bf1e6.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "file_0000000099cc8210bd424612f2610595.png",
+      "src": "file_000000007cac81f486ba2bd65b4bf1e6.png",
       "sizes": "512x512",
       "type": "image/png"
     }
