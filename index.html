@@ -4,10 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#5420C9">
-<title>ZAKROS IQ — Your Digital Universe</title>
-<!-- ربط ملف التصميم -->
+<title>ZAKROS IQ — منصة إبداعية</title>
 <link rel="stylesheet" href="style.css">
-<!-- ربط ملف التطبيق PWA -->
 <link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 </head>
@@ -24,18 +22,14 @@
 <!-- 2. شاشة الترحيب -->
 <section id="welcomeScreen" class="screen hidden">
   <div class="welcome-box">
-    <!-- الصورة الرئيسية بعرض كامل -->
-    <img src="file_00000000fb1c82108928383ada127ea3.png" alt="Zakros IQ" class="hero-banner-img" onerror="this.src='https://via.placeholder.com/800x400/16082F/FFC52E?text=ZAKROS+IQ'">
+    <img src="file_000000006d4881f4b93d762164a4d48a.png" alt="Zakros IQ" class="hero-banner-img" onerror="this.src='https://via.placeholder.com/800x400/16082F/FFC52E?text=ZAKROS+IQ'">
     <h1 class="glow-title">👑 مرحباً بك في ZAKROS IQ</h1>
     <p class="welcome-desc">
-      عالمك الرقمي... حيث يلتقي الإبداع بالمتعة والتكنولوجيا!<br><br>
-      أهلاً بك في Zakros IQ، منصتك الرقمية التي تجمع لك عوالم متعددة في مكان واحد. اكتشف الخدمات، استمتع بالألعاب، تعلم مهارات جديدة، شارك إبداعاتك، وتسوق المنتجات الرقمية بكل سهولة.
+      منصة رقمية إبداعية تتيح للطلاب والمدرسين والباحثين رفع محاضراتهم وملفاتهم وصورهم، واختيار الطريقة التي يريدون تحويلها إليها، مثل العروض التقديمية، الفيديوهات التعليمية، الرسوم التوضيحية، الخرائط الذهنية، القصص التعليمية، والأسئلة والأجوبة.
     </p>
-    <div class="features-box">
-      <p>🌟 <b>ماذا ستجد داخل عالمنا؟</b></p>
-      <p>🎨 الخدمات الرقمية | 🎮 الترفيه والألعاب | 🎓 التعليم والندوات | 👥 مجتمع المبدعين | 🛍️ المتجر الرقمي | 🤝 التجارة والشراكات</p>
-    </div>
-    <p class="motivation">✨ عالم واحد... إمكانيات بلا حدود!</p>
+    <p class="welcome-desc" style="font-size: 13px; opacity: 0.8;">
+      تتم معالجة الطلبات من قبل صاحب المنصة بصورة يدوية، مع إمكانية التواصل المباشر معه لمناقشة التفاصيل وتحديد المطلوب وتسليم المشروع النهائي.
+    </p>
     <button class="btn-primary big" onclick="openAuth()">ابدأ رحلتك الآن 🚀</button>
   </div>
 </section>
@@ -58,11 +52,17 @@
 <!-- 4. التطبيق الرئيسي -->
 <div id="app" class="hidden">
   <header class="topbar">
-    <button class="icon-btn" onclick="toggleSidebar()">☰</button>
-    <h1 class="logo">ZAKROS IQ</h1>
+    <div style="display:flex; align-items:center; gap:15px;">
+      <button class="icon-btn" onclick="toggleSidebar()">☰</button>
+      <img src="file_000000007cac81f486ba2bd65b4bf1e6.png" alt="Logo" style="height:40px;" onerror="this.style.display='none'">
+      <h1 class="logo" style="font-size:1.2rem; margin:0;">ZAKROS IQ</h1>
+    </div>
     <div class="topbar-actions">
       <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</button>
-      <button class="icon-btn" onclick="logout()" title="تسجيل الخروج">🚪</button>
+      <button class="icon-btn notification-btn" onclick="goTo('support')" title="الإشعارات">
+        🔔<span id="notifDot" class="notif-dot hidden"></span>
+      </button>
+      <button class="icon-btn" onclick="logout()" title="خروج">🚪</button>
     </div>
   </header>
 
@@ -73,78 +73,72 @@
     </div>
     <nav class="sidebar-nav">
       <a onclick="goTo('home')">🏠 الرئيسية</a>
+      <a onclick="goTo('services')">🛠️ أدوات المنصة</a>
+      <a onclick="goTo('my-requests')">📋 طلباتي ومشاريعي</a>
       <a onclick="goTo('profile')">👤 ملفي الشخصي</a>
-      <a onclick="goTo('achievements')">🏆 إنجازاتي ونقاطي</a>
-      <a onclick="goTo('favorites')">❤️ المفضلة</a>
-      <a onclick="goTo('about')">🌍 عالم Zakros</a>
-      <a onclick="goTo('games')">🎮 الألعاب والتحديات</a>
-      <a onclick="goTo('education')">🎓 التعليم والملازم</a>
-      <a onclick="goTo('stories')">📖 قصص الأطفال</a>
-      <a onclick="goTo('ai')">🤖 استوديو الذكاء الاصطناعي</a>
-      <a onclick="goTo('animation')">🎬 الأنيميشن والإعلانات</a>
-      <a onclick="goTo('webdesign')">🌐 تصميم المواقع والتطبيقات</a>
-      <a onclick="goTo('bots')">🤖 بوتات تيليجرام</a>
-      <a href="https://t.me/zakros26" target="_blank">🎓 الندوات والدورات</a>
-      <a onclick="goTo('commerce')">🛒 التجارة والخدمات</a>
-      <a onclick="goTo('orders')">📦 طلباتي ومشترياتي</a>
-      <a onclick="goTo('support')">📞 الدعم الفني / كن شريكاً</a>
-      <a onclick="goTo('settings')">⚙️ الإعدادات</a>
-      <a onclick="goTo('privacy')">🔒 الخصوصية والأمان</a>
+      <a onclick="goTo('support')">💬 المحادثة مع المدير</a>
+      <a href="https://t.me/zakros26" target="_blank">📢 قناة تيليجرام</a>
       <a onclick="logout()" class="danger" style="color:#f87171; margin-top:20px;">🚪 تسجيل الخروج</a>
     </nav>
   </aside>
 
   <main id="mainContent">
     
-    <!-- الصفحة الرئيسية -->
+    <!-- الرئيسية -->
     <div id="page-home" class="page active">
       <div class="hero-banner-full">
-        <img src="file_00000000fb1c82108928383ada127ea3.png" alt="Zakros Banner" onerror="this.src='https://via.placeholder.com/1200x400/16082F/FFC52E?text=ZAKROS+IQ'">
         <div class="hero-text">
           <h1 class="glow-title">ZAKROS IQ</h1>
-          <p>عالمك الرقمي المتكامل</p>
+          <p>حيث تتحول المحاضرات والأفكار إلى تجارب تعليمية وإبداعية مميزة.</p>
+          <p style="font-size:14px; margin-top:5px;">اختر أداتك، أرسل طلبك، ودعنا نحول فكرتك إلى واقع.</p>
         </div>
       </div>
 
-      <div class="cards-grid">
-        <div class="glass-card" onclick="goTo('services')">
-          <div class="card-icon">💼</div>
-          <h2>الخدمات</h2>
-          <p>اكتشف خدماتنا الرقمية والإبداعية، من تصميم المواقع والتطبيقات والألعاب إلى الذكاء الاصطناعي والأنيميشن والتصاميم الاحترافية.</p>
-        </div>
-        <div class="glass-card" onclick="goTo('games')">
-          <div class="card-icon">🎮</div>
-          <h2>الترفيه والألعاب</h2>
-          <p>عالم من المتعة والتحديات، يضم ألعاباً إلكترونية، مسابقات، تحديات يومية، ألغازاً، ونظام نقاط وإنجازات للمستخدمين.</p>
-        </div>
-        <div class="glass-card" onclick="goTo('commerce')">
-          <div class="card-icon">🤝</div>
-          <h2>الشراكات والتجارة</h2>
-          <p>مساحة للتعاون والأعمال التجارية، تتيح لأصحاب المشاريع عرض منتجاتهم، والانضمام كشركاء، والتواصل مع العملاء.</p>
-        </div>
-        <div class="glass-card" onclick="goTo('support')">
-          <div class="card-icon">📩</div>
-          <h2>تواصل معنا</h2>
-          <p>نحن هنا لمساعدتك! تواصل معنا للاستفسارات، الدعم الفني، طلب الخدمات، الشراكات التجارية، أو تقديم الاقتراحات.</p>
-        </div>
-      </div>
+      <h2 class="section-title">🚀 الخدمات الرئيسية</h2>
+      <div class="cards-grid" id="homeServices"></div>
     </div>
 
-    <!-- صفحة الخدمات -->
+    <!-- صفحة أدوات المنصة (الخدمات) -->
     <div id="page-services" class="page">
-      <button class="back-btn" onclick="goTo('home')">← رجوع للرئيسية</button>
-      <h1 class="page-title">💼 خدمات Zakros IQ</h1>
+      <button class="back-btn" onclick="goTo('home')">← رجوع</button>
+      <h1 class="page-title">🛠️ اختر الأداة المناسبة</h1>
       <div class="services-grid" id="servicesGrid"></div>
-      <button class="btn-primary big" style="margin-top:30px;" onclick="goTo('support')">💡 هل لديك فكرة مشروع؟ أرسل فكرتك الآن</button>
     </div>
 
-    <!-- صفحة تفاصيل الخدمة -->
+    <!-- صفحة تفاصيل الأداة -->
     <div id="page-service-detail" class="page">
-      <button class="back-btn" onclick="goTo('services')">← رجوع للخدمات</button>
+      <button class="back-btn" onclick="goTo('services')">← رجوع للأدوات</button>
       <div id="serviceDetailContent"></div>
     </div>
 
-    <!-- صفحات أخرى مختصرة -->
+    <!-- المحادثة مع المدير -->
+    <div id="page-support" class="page">
+      <button class="back-btn" onclick="goTo('home')">← رجوع</button>
+      <h1 class="page-title">💬 المحادثة مع المدير</h1>
+      <div class="glass-card chat-container">
+        <div id="chatMessages" class="chat-messages">
+          <div class="msg admin">مرحباً بك! أرسل تفاصيل طلبك أو استفسارك هنا.</div>
+        </div>
+        
+        <!-- خيارات الإرسال (نص، صورة، ملف، صوت) -->
+        <div class="chat-input-row">
+          <input type="file" id="chatFile" style="display:none;" onchange="handleFileUpload(event, 'file')">
+          <input type="file" id="chatImage" accept="image/*" style="display:none;" onchange="handleFileUpload(event, 'image')">
+          <input type="file" id="chatAudio" accept="audio/*" style="display:none;" onchange="handleFileUpload(event, 'audio')">
+          
+          <button class="icon-btn" onclick="document.getElementById('chatFile').click()" title="ملف">📎</button>
+          <button class="icon-btn" onclick="document.getElementById('chatImage').click()" title="صورة">🖼️</button>
+          <button class="icon-btn" onclick="document.getElementById('chatAudio').click()" title="تسجيل صوتي">🎤</button>
+          
+          <input type="text" id="chatInput" placeholder="اكتب رسالتك...">
+          <button class="btn-primary small" onclick="sendMessage()">إرسال</button>
+        </div>
+        <div id="uploadStatus" style="color:var(--gold); font-size:12px; margin-top:10px;"></div>
+      </div>
+    </div>
+
+    <!-- صفحات أخرى -->
+    <div id="page-my-requests" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">📋 طلباتي</h1><p style="text-align:center; color:#A78BFA;">سيتم عرض طلباتك هنا قريباً.</p></div>
     <div id="page-profile" class="page">
       <button class="back-btn" onclick="goTo('home')">← رجوع</button>
       <h1 class="page-title">👤 ملفي الشخصي</h1>
@@ -153,34 +147,10 @@
         <div class="info-row"><span>البريد:</span><strong id="pEmail">جاري التحميل...</strong></div>
       </div>
     </div>
-
-    <div id="page-support" class="page">
-      <button class="back-btn" onclick="goTo('home')">← رجوع</button>
-      <h1 class="page-title">📩 تواصل معنا (المدير)</h1>
-      <div class="glass-card chat-container">
-        <div id="chatMessages" class="chat-messages">
-          <div class="msg admin">مرحباً بك! كيف يمكننا مساعدتك اليوم؟</div>
-        </div>
-        <div class="chat-input-row">
-          <input type="file" id="chatFile" style="display:none;" onchange="handleFileUpload(event)">
-          <button class="icon-btn" onclick="document.getElementById('chatFile').click()">📎</button>
-          <input type="text" id="chatInput" placeholder="اكتب رسالتك...">
-          <button class="btn-primary small" onclick="sendMessage()">إرسال</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="page-achievements" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">🏆 إنجازاتي</h1><p style="text-align:center;">قريباً...</p></div>
-    <div id="page-favorites" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">❤️ المفضلة</h1><p style="text-align:center;">قريباً...</p></div>
-    <div id="page-about" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">🌍 عالم Zakros</h1><p style="text-align:center;">منصة متكاملة.</p></div>
-    <div id="page-games" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">🎮 الألعاب</h1><p style="text-align:center;">قريباً...</p></div>
-    <div id="page-commerce" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">🤝 الشراكات</h1><p style="text-align:center;">تواصل معنا.</p></div>
-    <div id="page-settings" class="page"><button class="back-btn" onclick="goTo('home')">← رجوع</button><h1 class="page-title">⚙️ الإعدادات</h1><p style="text-align:center;">قريباً...</p></div>
     
   </main>
 </div>
 
-<!-- استدعاء ملف الجافاسكريبت -->
 <script type="module" src="script.js"></script>
 </body>
 </html>
